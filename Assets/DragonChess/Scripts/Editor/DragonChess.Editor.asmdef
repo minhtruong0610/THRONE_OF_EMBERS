@@ -1,0 +1,21 @@
+{
+    "name": "DragonChess.Editor",
+    "rootNamespace": "DragonChess.EditorTools",
+    "references": [
+        "DragonChess.Core",
+        "DragonChess.Runtime",
+        "UnityEngine.UI",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

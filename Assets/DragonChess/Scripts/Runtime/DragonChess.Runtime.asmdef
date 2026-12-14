@@ -1,0 +1,17 @@
+{
+    "name": "DragonChess.Runtime",
+    "rootNamespace": "DragonChess.Runtime",
+    "references": [
+        "DragonChess.Core",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

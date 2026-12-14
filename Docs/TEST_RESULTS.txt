@@ -1,0 +1,115 @@
+DragonChess.Core headless test run — 2026-12-13 — .NET 8.0.134
+Command: cd Tools~/CoreTests && dotnet run
+
+== Board generation
+  PASS  500 seeds: full board, unique ids, zero initial matches
+
+== Match detection
+  PASS  base pattern has no matches
+  PASS  horizontal 3 -> one group of 3
+  PASS  vertical 4 -> one group of 4
+  PASS  L-shape merges into ONE group of 5 (deduplicated)
+  PASS  plus shape -> one group of 5
+  PASS  disjoint same-colour runs are 2 groups
+  PASS  adjacent runs of different colours are separate groups
+  PASS  valid swap leaves model swapped
+  PASS  non-adjacent swap rejected
+  PASS  invalid swap restores model + gem coordinates
+  PASS  SwapAttempt records origin cells for the view
+
+== Special gem creation + score
+  PASS  match 4 creates a Match4 special gem
+  PASS  special gem spawns at middle normal cell (x=3), then falls under gravity only
+  PASS  4-match score = 200 + 150 special = 350
+  PASS  damage = 1 per matched gem including the one that becomes special (4)
+  PASS  match 5 creates a Match5 special gem
+  PASS  5-match score = 400 + 150 = 550
+  PASS  L-shape (5 cells) creates Match5
+  PASS  3-match scores 100, combo 1
+  PASS  3-match alone creates no special gem
+  PASS  4 cells incl. 1 special -> normal count 3 -> no new special
+  PASS  matched special gem fires its ability
+  PASS  score 3/combo1
+  PASS  score 3/combo3 = +50
+  PASS  score 6/combo2/special
+  PASS  JS rounding (.5 up)
+
+== Abilities (all 12)
+  PASS  red/match4 = Dragon Slave
+  PASS  column beam is staggered
+  PASS  Dragon Slave destroys column cells y=4..7 above the matched gem (4 gems)
+  PASS  Dragon Slave deals 20 ability damage
+  PASS  Light Strike Array destroys 5x5 area minus already-cleared match cells (22)
+  PASS  stun applied to enemy (5s)
+  PASS  Light Strike Array stun = 5s
+  PASS  Crystal Nova destroys the 8 neighbours minus the already-cleared one (7)
+  PASS  slow 50% for 6s applied
+  PASS  Freezing Field destroys 30 random gems in radius 3
+  PASS  Frost Blast numbers
+  PASS  Chain Frost destroys one gem per bounce, 12 bounces
+  PASS  Chain Frost applies its 15 damage once (as in the Cocos code)
+  PASS  green/match4 = Insatiable Hunger
+  PASS  lifesteal buff active on player
+  PASS  200% lifesteal heals 2x match damage (10 -> +20)
+  PASS  Spawn Spiderlings converts 12 gems to green
+  PASS  Magic Missile numbers + no board effect
+  PASS  Nether Swap converts a whole colour to purple
+  PASS  Splinter Blast destroys 4 random gems
+  PASS  Cold Embrace grants immunity
+  PASS  immune player takes no enemy damage
+  PASS  heals ~150 over 8s then immunity ends
+  PASS  special gem destroyed by an ability is chained
+  PASS  protection path exercised without exceptions
+
+== Combat timers
+  PASS  enemy attacks once after 4s interval for 10 dmg
+  PASS  stun pauses the attack timer (5s stun, 8s elapsed => no attack yet)
+  PASS  attack resumes after stun ends
+  PASS  100% slow freezes timer for 3s
+  PASS  50% slow halves timer speed (7s => 3.5s effective, no attack)
+  PASS  ...attack lands once 4 effective seconds have elapsed
+  PASS  slow duration keeps the max
+  PASS  longest stun wins
+  PASS  attack in wind-up
+  PASS  deactivated enemy's pending hit never lands
+  PASS  enemy death fires once
+  PASS  no damage after death
+  PASS  heal clamps to max
+
+== Session flow / win-lose
+  PASS  enemy inactive on level select
+  PASS  level 1 applied: enemy 120 HP, player 500 HP
+  PASS  enemy death => Victory
+  PASS  player death after victory is ignored (no Defeat-after-Victory)
+  PASS  enemy deactivated on victory
+  PASS  CompleteResolution after victory does nothing
+  PASS  Restart resets same level
+  PASS  restarted board has no matches
+  PASS  player death => Defeat
+  PASS  BeginSwap locks input
+  PASS  swap back returns control
+  PASS  5 levels with Cocos stats
+
+== Level / ability text (Enemy Info popup)
+  PASS  L1 match4 text
+  PASS  L1 match5 text
+  PASS  L2 match4 text
+  PASS  no-number ability falls back to its name
+  PASS  L3 match4 text
+  PASS  L4 match4 text
+  PASS  wyvern heal 150
+  PASS  heal text
+  PASS  enemy id slug
+
+== Dead board + shuffle
+  (info) crafted board: noMatch=True dead=True
+  PASS  shuffle preserves gem types and special flags
+  PASS  shuffle preserves gem identities
+  PASS  shuffle result has no immediate match (>=97.5% of 200 seeds)
+  PASS  HasPossibleMoves is stable/non-mutating
+  PASS  detects an available move
+
+== Fuzz: random play, invariants after every resolution
+  PASS  9000 resolutions (3895 cascading, 12269 ability activations): board always full, in sync, match-free
+
+RESULT: 92 passed, 0 failed
